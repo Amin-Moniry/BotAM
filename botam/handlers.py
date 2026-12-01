@@ -353,7 +353,7 @@ async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE):
         s.last_admin_alert = time.time()
         for admin in s.cfg.admin_ids:
             try:
-                await context.bot.send_message(admin, f"⚠️ BotAM error: {type(err).__name__}: {str(err)[:200]}", parse_mode=None)
+                await context.bot.send_message(admin, "⚠️ BotAM encountered an error. Check the server logs.", parse_mode=None)
             except TelegramError:
                 pass
 
